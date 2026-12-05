@@ -1,0 +1,147 @@
+:root,
+[data-theme="light"] {
+  --bg-page: #ffffff;
+  --bg-surface: #f8f9fa;
+  --text-main: #1a1d20;
+  --border-color: #ced4da;
+  --focus-ring: #0d6efd;
+  --banner-bg: #fff3cd;
+  --banner-text: #533f03;
+}
+
+[data-theme="high-contrast"] {
+  --bg-page: #000000;
+  --bg-surface: #121212;
+  --text-main: #ffffff;
+  --border-color: #ffffff;
+  --focus-ring: #ffdd00;
+  --banner-bg: #ffdd00;
+  --banner-text: #000000;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  overflow-x: hidden; /* Supports 320px reflow without horizontal scroll */
+}
+
+.demo-banner {
+  background-color: var(--banner-bg);
+  color: var(--banner-text);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.hero-card {
+  background-color: var(--bg-surface);
+  border-color: var(--border-color) !important;
+}
+
+/* High-Contrast Theme Overrides */
+[data-theme="high-contrast"] .bg-body,
+[data-theme="high-contrast"] .card,
+[data-theme="high-contrast"] .navbar,
+[data-theme="high-contrast"] .list-group-item {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border-color: #ffffff !important;
+}
+
+[data-theme="high-contrast"] .nav-link,
+[data-theme="high-contrast"] .navbar-brand,
+[data-theme="high-contrast"] .text-muted {
+  color: #ffffff !important;
+}
+
+[data-theme="high-contrast"] .nav-link.active {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-weight: 700;
+}
+
+[data-theme="high-contrast"] .btn-primary {
+  background-color: #ffdd00;
+  border-color: #ffdd00;
+  color: #000000;
+  font-weight: 700;
+}
+
+[data-theme="high-contrast"] .btn-outline-secondary,
+[data-theme="high-contrast"] .btn-outline-primary {
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+/* Keyboard Skip Link */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  background: #0d6efd;
+  color: #ffffff;
+  padding: 0.75rem 1rem;
+  z-index: 2000;
+  font-weight: 600;
+  border-radius: 0.25rem;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 0.5rem;
+}
+
+/* Visible Focus Indicators */
+:focus-visible {
+  outline: 3px solid var(--focus-ring) !important;
+  outline-offset: 2px !important;
+}
+
+/* Touch Target Minimum Size (44x44 CSS px) */
+.btn,
+.nav-link {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Three-State Feature Badges */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.5rem;
+  border-radius: 0.25rem;
+  font-weight: 600;
+  font-size: 0.78rem;
+  border: 1px solid transparent;
+}
+
+.status-recorded {
+  background-color: #d1e7dd;
+  color: #0a3622;
+  border-color: #a3cfbb;
+}
+
+.status-not-recorded {
+  background-color: #f8d7da;
+  color: #58151c;
+  border-color: #f1aeb5;
+}
+
+.status-unknown {
+  background-color: #fff3cd;
+  color: #533f03;
+  border-color: #ffe69c;
+}
+
+[data-theme="high-contrast"] .status-pill {
+  background-color: #000000;
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

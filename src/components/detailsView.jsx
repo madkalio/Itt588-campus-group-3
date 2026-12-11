@@ -18,7 +18,7 @@ export default function DetailsView({
         <p className="text-muted mb-3">
           No demonstration location matches ID <code>{locationId || 'unknown'}</code>.
         </p>
-        <button type="button" className="btn btn-primary" onClick={() => onNavigate('directory')}>
+        <button type="button" className="btn btn-primary" onClick={function () { onNavigate('directory'); }}>
           Back to Location Directory
         </button>
       </section>
@@ -107,24 +107,16 @@ export default function DetailsView({
       <div className="card p-4">
         <div className="row g-4">
           <div className="col-md-5">
-            {location.imagePath ? (
-              <img
-                src={location.imagePath}
-                alt={'Demonstration view of ' + location.name}
-                className="img-fluid rounded border w-100"
-              />
-            ) : (
-              <div
-                className="border rounded p-4 text-center bg-body-tertiary d-flex flex-column justify-content-center"
-                style={{ minHeight: '200px' }}
-                role="img"
-                aria-label={'Labelled placeholder image for ' + location.name}
-              >
-                <i className="bi bi-building fs-1 text-muted mb-2" aria-hidden="true"></i>
-                <strong>{location.name}</strong>
-                <span className="small text-muted">Demo Placeholder ({location.category})</span>
-              </div>
-            )}
+            <img
+              src={location.imagePath || '/images/' + location.id + '.jpg'}
+              alt={'Demonstration view of ' + location.name}
+              className="img-fluid rounded border w-100"
+              style={{ maxHeight: '240px', objectFit: 'cover' }}
+              onError={function (e) {
+                e.currentTarget.onerror = null;
+                e.currentTarget.src = '/images/L001.jpg';
+              }}
+            />
 
             <div className="mt-3 p-3 border rounded">
               <h2 className="h6 fw-bold mb-2">Campus Zone Schematic</h2>
@@ -141,7 +133,7 @@ export default function DetailsView({
           <div className="col-md-7">
             <div className="d-flex gap-2 mb-2">
               <span className="badge text-bg-light border text-dark">{location.category}</span>
-              <span className="badge text-bg-info-subtle text-dark border">Zone: {location.zone}</span>
+              <span className="badge text-bg-info-subtle border zone-badge">Zone: {location.zone}</span>
               <span className="badge text-bg-secondary">ID: {location.id}</span>
             </div>
 

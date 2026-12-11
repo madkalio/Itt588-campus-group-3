@@ -36,6 +36,19 @@ body {
   border-color: var(--border-color) !important;
 }
 
+/* Zone Badge: Black/dark in light mode, White in dark/high-contrast mode */
+.badge.text-bg-info-subtle,
+.zone-badge {
+  color: #1a1d20 !important;
+}
+
+[data-theme="high-contrast"] .badge.text-bg-info-subtle,
+[data-theme="high-contrast"] .zone-badge {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border-color: #ffffff !important;
+}
+
 /* High-Contrast Theme Overrides */
 [data-theme="high-contrast"] .bg-body,
 [data-theme="high-contrast"] .card,
@@ -103,7 +116,7 @@ body {
   align-items: center;
 }
 
-/* Three-State Feature Badges */
+/* Three-State Feature Badges (Preserved in both Light & High-Contrast modes) */
 .status-pill {
   display: inline-flex;
   align-items: center;
@@ -114,28 +127,25 @@ body {
   border: 1px solid transparent;
 }
 
-.status-recorded {
-  background-color: #d1e7dd;
-  color: #0a3622;
-  border-color: #a3cfbb;
+.status-recorded,
+[data-theme="high-contrast"] .status-recorded {
+  background-color: #d1e7dd !important;
+  color: #0a3622 !important;
+  border-color: #a3cfbb !important;
 }
 
-.status-not-recorded {
-  background-color: #f8d7da;
-  color: #58151c;
-  border-color: #f1aeb5;
+.status-not-recorded,
+[data-theme="high-contrast"] .status-not-recorded {
+  background-color: #f8d7da !important;
+  color: #58151c !important;
+  border-color: #f1aeb5 !important;
 }
 
-.status-unknown {
-  background-color: #fff3cd;
-  color: #533f03;
-  border-color: #ffe69c;
-}
-
-[data-theme="high-contrast"] .status-pill {
-  background-color: #000000;
-  color: #ffffff;
-  border-color: #ffffff;
+.status-unknown,
+[data-theme="high-contrast"] .status-unknown {
+  background-color: #fff3cd !important;
+  color: #533f03 !important;
+  border-color: #ffe69c !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

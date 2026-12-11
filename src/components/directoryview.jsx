@@ -192,10 +192,23 @@ export default function DirectoryView({
             return (
               <div className="col-md-6 col-lg-4" key={loc.id}>
                 <article className="card h-100">
+                  <div style={{ height: '160px', overflow: 'hidden', backgroundColor: '#e9ecef' }}>
+                    <img
+                      src={loc.imagePath || `/images/${loc.id}.jpg`}
+                      alt={`Exterior view of ${loc.name}`}
+                      className="card-img-top w-100 h-100"
+                      style={{ objectFit: 'cover' }}
+                      onError={(e) => {
+                        e.currentTarget.onerror = null;
+                        e.currentTarget.src = '/images/L001.jpg';
+                      }}
+                    />
+                  </div>
+
                   <div className="card-body d-flex flex-column">
                     <div className="d-flex justify-content-between align-items-start gap-2 mb-2">
                       <span className="badge text-bg-light border text-dark">{loc.category}</span>
-                      <span className="badge text-bg-info-subtle text-dark border">Zone: {loc.zone}</span>
+                      <span className="badge text-bg-info-subtle border">Zone: {loc.zone}</span>
                     </div>
                     <h2 className="h5 card-title mb-1">{loc.name}</h2>
                     <p className="small text-muted mb-2">ID: {loc.id}</p>

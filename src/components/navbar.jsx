@@ -65,7 +65,7 @@ export default function Navbar({ activeView, onNavigate, theme, onToggleTheme, c
               onClick={onToggleTheme}
             >
               <i className="bi bi-contrast me-1" aria-hidden="true"></i>
-              <span>{isHighContrast ? 'Light Theme' : 'High Contrast'}</span>
+              <span>{isHighContrast ? 'Change to Light Mode' : 'Change to Dark Mode'}</span>
             </button>
           </div>
         </div>
